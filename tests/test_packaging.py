@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).parents[1]
 MAC = ROOT / "macOS" / "Resources" / "Assets.xcassets" / "AppIcon.appiconset"
 HICOLOR = ROOT / "data" / "icons" / "hicolor"
-ICON = "tech.norvi.Adi2Control.png"
+ICON = "io.github.spencernorton.rme-adi2-linux.png"
 
 needs_mac = pytest.mark.skipif(not MAC.is_dir(), reason="macOS sources not in this tree")
 
@@ -57,5 +57,9 @@ def test_versions_agree():
     changelog = (ROOT / "debian" / "changelog").read_text().splitlines()[0]
     assert changelog.startswith(f"rme-adi2-control ({version})")
     assert f"version: '{version}'" in (ROOT / "snap" / "snapcraft.yaml").read_text()
-    metainfo = (ROOT / "data" / "tech.norvi.Adi2Control.metainfo.xml").read_text()
+    metainfo = (ROOT / "data" / "io.github.spencernorton.rme-adi2-linux.metainfo.xml").read_text()
     assert re.search(r'<release version="([^"]+)"', metainfo)[1] == version
+    flatpak = (ROOT / "packaging" / "flatpak" / "io.github.spencernorton.rme-adi2-linux.yml").read_text()
+    assert f"tag: v{version}" in flatpak
+    assert re.search(r"^        commit: [0-9a-f]{40}$", flatpak, re.M)
+    assert "- --env=ADI2_DEVICE_MEMORY=0" in flatpak

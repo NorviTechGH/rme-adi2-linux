@@ -1,4 +1,4 @@
 data/icons/hicolor usr/share/icons
-data/tech.norvi.Adi2Control.desktop usr/share/applications
-data/tech.norvi.Adi2Control.metainfo.xml usr/share/metainfo
+data/io.github.spencernorton.rme-adi2-linux.desktop usr/share/applications
+data/io.github.spencernorton.rme-adi2-linux.metainfo.xml usr/share/metainfo
 profiles usr/share/rme-adi2-control

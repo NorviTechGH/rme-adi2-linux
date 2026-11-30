@@ -1,3 +1,11 @@
+rme-adi2-control (1.1.3) noble; urgency=medium
+
+  * Use the repository-based io.github.spencernorton.rme-adi2-linux
+    application ID.
+  * Add GNOME 51 Flatpak packaging.
+
+ -- Spencer Norton <spencernorton@users.noreply.github.com>  Mon, 30 Nov 2026 15:00:00 +0000
+
 rme-adi2-control (1.1.2) noble; urgency=medium
 
   * Under a snap, run the GApplication non-unique instead of owning its id

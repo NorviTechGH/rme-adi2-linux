@@ -336,8 +336,8 @@ class Adi2Window(Adw.ApplicationWindow):
         data_dir = Path(__file__).parents[2] / "data"
         if display and data_dir.is_dir():
             Gtk.IconTheme.get_for_display(display).add_search_path(str(data_dir))
-        Gtk.Window.set_default_icon_name("tech.norvi.Adi2Control")
-        self.set_icon_name("tech.norvi.Adi2Control")
+        Gtk.Window.set_default_icon_name("io.github.spencernorton.rme-adi2-linux")
+        self.set_icon_name("io.github.spencernorton.rme-adi2-linux")
         provider = Gtk.CssProvider()
         if hasattr(provider, "load_from_string"):
             provider.load_from_string(CSS)
@@ -1109,7 +1109,7 @@ def main(argv=None):
     # A strictly confined snap may not own its id on the session bus, so the
     # snap runs non-unique instead of declaring a store-reviewed D-Bus slot.
     flags = Gio.ApplicationFlags.NON_UNIQUE if os.environ.get("SNAP") else Gio.ApplicationFlags.DEFAULT_FLAGS
-    app = Adw.Application(application_id="tech.norvi.Adi2Control", flags=flags)
+    app = Adw.Application(application_id="io.github.spencernorton.rme-adi2-linux", flags=flags)
     app.connect("activate", lambda a: Adi2Window(a).present())
     return app.run(argv)
 

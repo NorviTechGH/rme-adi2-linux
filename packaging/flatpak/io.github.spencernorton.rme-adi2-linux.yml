@@ -1,0 +1,56 @@
+id: io.github.spencernorton.rme-adi2-linux
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: adi2-control
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # Required for the ALSA raw-MIDI device nodes used by amidi. No suitable
+  # MIDI portal currently covers this transport.
+  - --device=all
+  # Persistent device-memory writes are not yet hardware-qualified.
+  - --env=ADI2_DEVICE_MEMORY=0
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/doc
+  - /share/man
+  - '*.la'
+modules:
+  - name: alsa-utils
+    buildsystem: simple
+    build-commands:
+      - ./configure --prefix=/app --disable-alsamixer --disable-bat --disable-alsaconf --disable-alsaloop --disable-nhlt --disable-xmlto --disable-rst2man
+      - make -C amidi -j"$FLATPAK_BUILDER_N_JOBS"
+      - install -Dm755 amidi/amidi "$FLATPAK_DEST/bin/amidi"
+      - install -Dm644 COPYING "$FLATPAK_DEST/share/licenses/$FLATPAK_ID/alsa-utils/COPYING"
+    sources:
+      - type: archive
+        url: https://www.alsa-project.org/files/pub/utils/alsa-utils-1.2.16.tar.bz2
+        sha256: 092399d5e8749a1d5e188e393157521cec4b75693b60ebb79bbce728cff2232c
+        x-checker-data:
+          type: html
+          url: https://www.alsa-project.org/files/pub/utils/
+          version-pattern: alsa-utils-(\d+\.\d+\.\d+(?:\.\d+)?)\.tar\.bz2
+          url-template: https://www.alsa-project.org/files/pub/utils/alsa-utils-$version.tar.bz2
+
+  - name: rme-adi2-control
+    buildsystem: simple
+    build-commands:
+      - python3 -m pip install --no-index --no-build-isolation --no-deps --prefix=/app .
+      - install -Dm644 data/io.github.spencernorton.rme-adi2-linux.desktop "$FLATPAK_DEST/share/applications/io.github.spencernorton.rme-adi2-linux.desktop"
+      - install -Dm644 data/io.github.spencernorton.rme-adi2-linux.metainfo.xml "$FLATPAK_DEST/share/metainfo/io.github.spencernorton.rme-adi2-linux.metainfo.xml"
+      - install -d "$FLATPAK_DEST/share/icons" && cp -a data/icons/hicolor "$FLATPAK_DEST/share/icons/"
+      - install -d "$FLATPAK_DEST/share/rme-adi2-control/profiles" && install -m644 profiles/*.json "$FLATPAK_DEST/share/rme-adi2-control/profiles/"
+      - install -Dm644 LICENSE "$FLATPAK_DEST/share/licenses/$FLATPAK_ID/rme-adi2-control/LICENSE"
+    sources:
+      - type: git
+        url: https://github.com/spencernorton/rme-adi2-linux.git
+        tag: v1.1.3
+        commit: e65f7e1608ab84f57579b3762ebbf49e10d3fcd2
+        x-checker-data:
+          type: git
+          tag-pattern: ^v(\d+\.\d+\.\d+)$
+          is-main-source: true

@@ -2,8 +2,8 @@
 Name=ADI-2 Control
 Comment=Remote and EQ control for the RME ADI-2 DAC/Pro
 Exec=adi2-control
-Icon=tech.norvi.Adi2Control
-StartupWMClass=tech.norvi.Adi2Control
+Icon=io.github.spencernorton.rme-adi2-linux
+StartupWMClass=io.github.spencernorton.rme-adi2-linux
 Terminal=false
 StartupNotify=true
 Type=Application
