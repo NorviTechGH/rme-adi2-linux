@@ -1,3 +1,19 @@
+## 2026-11-30 — Repository-based application ID for Flathub (1.1.3)
+
+- Replaced the Linux `tech.norvi.Adi2Control` ID with
+  `io.github.spencernorton.rme-adi2-linux`, which resolves to the public source
+  repository and does not depend on the unreachable `norvi.tech` HTTPS domain.
+  The macOS bundle identifiers are unchanged.
+- Renamed the GTK application ID, desktop/AppStream files and all hicolor icons,
+  and updated Snap, Debian, install-script, CI, README and packaging-test
+  references. Version 1.1.3 is recorded across pyproject, Debian, Snap and
+  AppStream. Source tag v1.1.3 is commit
+  `e65f7e1608ab84f57579b3762ebbf49e10d3fcd2`; the Flatpak manifest pins that
+  exact tag and commit.
+- The corrected ID passes official manifest, AppStream and desktop validation;
+  the 23 non-GUI protocol/EQ/importer/packaging tests pass before the tagged
+  full Flatpak rebuild.
+
 ## 2026-11-30 — GNOME 51 Flatpak packaging for Flathub
 
 - Added `packaging/flatpak/tech.norvi.Adi2Control.yml`, building the public
