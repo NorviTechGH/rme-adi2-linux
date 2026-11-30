@@ -9,8 +9,8 @@ mkdir -p "$share/applications" "$share/rme-adi2-control"
 cp -R data/icons "$share/"
 cp -R profiles "$share/rme-adi2-control/"
 sed "s|^Exec=.*|Exec=$HOME/.local/bin/adi2-control|" \
-    data/tech.norvi.Adi2Control.desktop \
-    > "$share/applications/tech.norvi.Adi2Control.desktop"
+    data/io.github.spencernorton.rme-adi2-linux.desktop \
+    > "$share/applications/io.github.spencernorton.rme-adi2-linux.desktop"
 gtk-update-icon-cache -q -t "$share/icons/hicolor" 2>/dev/null || true
 echo "Installed. Run: adi2-control   (or launch 'ADI-2 Control')"
 echo "Optional bit-perfect PipeWire setup: see README, 'Bit-perfect PipeWire'."

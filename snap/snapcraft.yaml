@@ -1,6 +1,6 @@
 name: adi2-control
 title: ADI-2 Control
-version: '1.1.2'
+version: '1.1.3'
 summary: Remote and EQ for RME ADI-2 DACs
 description: |
   A native remote control and EQ builder for the RME ADI-2 DAC, ADI-2 Pro
@@ -18,7 +18,7 @@ description: |
 
       sudo snap connect adi2-control:alsa
 license: MIT
-icon: data/icons/hicolor/512x512/apps/tech.norvi.Adi2Control.png
+icon: data/icons/hicolor/512x512/apps/io.github.spencernorton.rme-adi2-linux.png
 website: https://github.com/spencernorton/rme-adi2-linux
 source-code: https://github.com/spencernorton/rme-adi2-linux
 issues: https://github.com/spencernorton/rme-adi2-linux/issues
@@ -38,8 +38,8 @@ layout:
 apps:
   adi2-control:
     command: bin/adi2-control
-    common-id: tech.norvi.Adi2Control
-    desktop: usr/share/applications/tech.norvi.Adi2Control.desktop
+    common-id: io.github.spencernorton.rme-adi2-linux
+    desktop: usr/share/applications/io.github.spencernorton.rme-adi2-linux.desktop
     extensions: [gnome]
     plugs: [alsa, home]
     environment:
@@ -71,8 +71,8 @@ parts:
     source: data
     organize:
       icons: usr/share/icons
-      tech.norvi.Adi2Control.desktop: usr/share/applications/tech.norvi.Adi2Control.desktop
-      tech.norvi.Adi2Control.metainfo.xml: usr/share/metainfo/tech.norvi.Adi2Control.metainfo.xml
+      io.github.spencernorton.rme-adi2-linux.desktop: usr/share/applications/io.github.spencernorton.rme-adi2-linux.desktop
+      io.github.spencernorton.rme-adi2-linux.metainfo.xml: usr/share/metainfo/io.github.spencernorton.rme-adi2-linux.metainfo.xml
     stage:
       - usr/share/icons
       - usr/share/applications

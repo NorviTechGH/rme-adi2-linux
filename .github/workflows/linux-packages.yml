@@ -30,7 +30,7 @@ jobs:
           cd "$RUNNER_TEMP"
           xvfb-run -a python3 -m pytest -q -p no:cacheprovider t -k "not packaging"
           python3 -c "import adi2.app as a; assert a.__file__.startswith('/usr/lib/python3/'); p = a.bundled_profiles_dir(); assert p and any(p.glob('*.json')), p"
-          cmp /usr/share/icons/hicolor/512x512/apps/tech.norvi.Adi2Control.png \
+          cmp /usr/share/icons/hicolor/512x512/apps/io.github.spencernorton.rme-adi2-linux.png \
             "$GITHUB_WORKSPACE/macOS/Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png"
       - uses: actions/upload-artifact@v4
         with:

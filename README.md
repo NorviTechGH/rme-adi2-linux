@@ -5,7 +5,7 @@ interface, portable EQ profiles and sandboxed packaging. It is currently a
 development build; physical hardware and App Store release qualification are
 tracked in the [submission guide](macOS/APP_STORE.md).
 
-<img src="data/tech.norvi.Adi2Control.png" width="96" align="right" alt="ADI-2 Control icon" />
+<img src="data/io.github.spencernorton.rme-adi2-linux.png" width="96" align="right" alt="ADI-2 Control icon" />
 
 A native GTK4 remote, EQ builder, and bit-perfect PipeWire setup for the
 **RME ADI-2 DAC / Pro / 2/4 Pro** — the control surface RME only ships for
@@ -89,14 +89,14 @@ pybuild-plugin-pyproject python3-all python3-pytest`, then
 interface, which you connect once:
 `sudo snap connect adi2-control:alsa`.
 
-**Flatpak:** `packaging/flatpak/tech.norvi.Adi2Control.yml` builds the v1.1.2
+**Flatpak:** `packaging/flatpak/io.github.spencernorton.rme-adi2-linux.yml` builds the v1.1.3
 release against GNOME 51, including `amidi` from source:
 
 ```bash
 flatpak install --user -y flathub org.gnome.Platform//51 org.gnome.Sdk//51
 flatpak-builder --user --install --force-clean builddir \
-  packaging/flatpak/tech.norvi.Adi2Control.yml
-flatpak run tech.norvi.Adi2Control
+  packaging/flatpak/io.github.spencernorton.rme-adi2-linux.yml
+flatpak run io.github.spencernorton.rme-adi2-linux
 ```
 
 The Flatpak needs device access for ALSA raw MIDI. Like the snap, it leaves out

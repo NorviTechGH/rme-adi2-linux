@@ -1,4 +1,4 @@
-id: tech.norvi.Adi2Control
+id: io.github.spencernorton.rme-adi2-linux
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
@@ -40,15 +40,15 @@ modules:
     buildsystem: simple
     build-commands:
       - python3 -m pip install --no-index --no-build-isolation --no-deps --prefix=/app .
-      - install -Dm644 data/tech.norvi.Adi2Control.desktop "$FLATPAK_DEST/share/applications/tech.norvi.Adi2Control.desktop"
-      - install -Dm644 data/tech.norvi.Adi2Control.metainfo.xml "$FLATPAK_DEST/share/metainfo/tech.norvi.Adi2Control.metainfo.xml"
+      - install -Dm644 data/io.github.spencernorton.rme-adi2-linux.desktop "$FLATPAK_DEST/share/applications/io.github.spencernorton.rme-adi2-linux.desktop"
+      - install -Dm644 data/io.github.spencernorton.rme-adi2-linux.metainfo.xml "$FLATPAK_DEST/share/metainfo/io.github.spencernorton.rme-adi2-linux.metainfo.xml"
       - install -d "$FLATPAK_DEST/share/icons" && cp -a data/icons/hicolor "$FLATPAK_DEST/share/icons/"
       - install -d "$FLATPAK_DEST/share/rme-adi2-control/profiles" && install -m644 profiles/*.json "$FLATPAK_DEST/share/rme-adi2-control/profiles/"
       - install -Dm644 LICENSE "$FLATPAK_DEST/share/licenses/$FLATPAK_ID/rme-adi2-control/LICENSE"
     sources:
       - type: git
         url: https://github.com/spencernorton/rme-adi2-linux.git
-        tag: v1.1.2
+        tag: v1.1.3
         commit: 749b61b1f9673612bc0ff3a54dee2d6aafa5b54c
         x-checker-data:
           type: git
