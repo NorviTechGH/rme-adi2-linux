@@ -59,3 +59,7 @@ def test_versions_agree():
     assert f"version: '{version}'" in (ROOT / "snap" / "snapcraft.yaml").read_text()
     metainfo = (ROOT / "data" / "tech.norvi.Adi2Control.metainfo.xml").read_text()
     assert re.search(r'<release version="([^"]+)"', metainfo)[1] == version
+    flatpak = (ROOT / "packaging" / "flatpak" / "tech.norvi.Adi2Control.yml").read_text()
+    assert f"tag: v{version}" in flatpak
+    assert re.search(r"^        commit: [0-9a-f]{40}$", flatpak, re.M)
+    assert "- --env=ADI2_DEVICE_MEMORY=0" in flatpak

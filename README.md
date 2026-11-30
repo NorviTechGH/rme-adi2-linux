@@ -89,6 +89,21 @@ pybuild-plugin-pyproject python3-all python3-pytest`, then
 interface, which you connect once:
 `sudo snap connect adi2-control:alsa`.
 
+**Flatpak:** `packaging/flatpak/tech.norvi.Adi2Control.yml` builds the v1.1.2
+release against GNOME 51, including `amidi` from source:
+
+```bash
+flatpak install --user -y flathub org.gnome.Platform//51 org.gnome.Sdk//51
+flatpak-builder --user --install --force-clean builddir \
+  packaging/flatpak/tech.norvi.Adi2Control.yml
+flatpak run tech.norvi.Adi2Control
+```
+
+The Flatpak needs device access for ALSA raw MIDI. Like the snap, it leaves out
+unqualified on-device preset/setup memory writes; local profiles and live
+controls remain available. File choosers use portals, so no home or network
+permission is requested.
+
 ## Run
 
 ```bash

@@ -1,3 +1,23 @@
+## 2026-11-30 — GNOME 51 Flatpak packaging for Flathub
+
+- Added `packaging/flatpak/tech.norvi.Adi2Control.yml`, building the public
+  v1.1.2 tag at `749b61b` and alsa-utils 1.2.16 from pinned sources. The
+  Flatpak disables unqualified device-memory writes, requests no home or
+  network access, uses portal file dialogs, and limits its hardware rationale
+  to ALSA raw MIDI device access.
+- Added README build/run instructions and packaging invariants for the source
+  tag, commit and store-only device-memory setting. Both modules install
+  licenses beneath the Flatpak app ID.
+- Official manifest, desktop and AppStream validation passes. A clean GNOME 51
+  aarch64 build and OSTree repository lint pass with
+  `--compose-url-policy=full --mirror-screenshots-url=https://dl.flathub.org/media`.
+  All 39 source/GUI tests pass, and the installed Flatpak rendered its offline
+  UI and stayed running for 15 seconds without GTK/Python diagnostics. A
+  10-second MP4 and PNG were captured without physical MIDI access.
+- Submission preparation exposed one non-build blocker: `https://norvi.tech/`
+  currently fails its TLS handshake, while the `tech.norvi.Adi2Control` ID
+  requires a reachable domain. No physical device qualification was performed.
+
 ## 2026-11-12 — Snap Store: published without a D-Bus slot (1.1.2)
 
 - `adi2-control` is registered to publisher NorviTech. Upload of 1.1.1 was
