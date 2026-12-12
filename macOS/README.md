@@ -9,10 +9,10 @@ This is independent software, not affiliated with or endorsed by RME.
 
 ## Current scope
 
-The first paid Mac release is being prepared as version 1.0.0, build 2. This
-scope change has not yet been built, signed, uploaded or hardware-qualified.
-Build 1 was delivered, processed and attached to the App Store Connect draft;
-no version has been submitted to App Review or publicly released.
+Version 1.0.0 is available on the
+[Mac App Store](https://apps.apple.com/app/adi-2-companion/id6833483479?mt=12)
+($15 one-time, macOS 14+, RME ADI-2 DAC) with documentation and setup guidance
+at [norvitech.com/adi2-companion](https://norvitech.com/adi2-companion/).
 
 - A main volume fader that smoothly follows hardware knob updates, with direct
   0.1 dB input and Reduce Motion support.

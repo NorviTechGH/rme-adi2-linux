@@ -1,9 +1,11 @@
 # ADI-2 Control for Linux
 
-**Native macOS app:** [ADI-2 Companion](macOS/README.md) adds a SwiftUI/CoreMIDI
-interface, portable EQ profiles and sandboxed packaging. It is currently a
-development build; physical hardware and App Store release qualification are
-tracked in the [submission guide](macOS/APP_STORE.md).
+**Native macOS app:** [ADI-2 Companion](https://apps.apple.com/app/adi-2-companion/id6833483479?mt=12)
+is available on the Mac App Store ($15 one-time, macOS 14+) with a native
+SwiftUI/CoreMIDI interface, direct Equalizer APO / AutoEQ / REW / CSV import
+with 5-band review, and sandboxed packaging. See
+[norvitech.com/adi2-companion](https://norvitech.com/adi2-companion/) and
+[macOS/README.md](macOS/README.md).
 
 <img src="data/io.github.spencernorton.rme-adi2-linux.png" width="96" align="right" alt="ADI-2 Control icon" />
 
